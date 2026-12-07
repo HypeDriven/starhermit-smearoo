@@ -1,0 +1,53 @@
+{
+  "game": {
+    "id": "c402cb4a-d12a-41fa-a1e5-a25e86b60776",
+    "repoUrl": "upload:94e9e3ebfba14d878e945de939bc932d",
+    "ownerLogin": "",
+    "repoName": "",
+    "displayName": "Smearoo",
+    "launchPath": "index.html",
+    "serverScriptPath": null,
+    "gameSlug": "c402cb4a-d12a-41fa-a1e5-a25e86b60776",
+    "isVerifiedOwner": false,
+    "metadataSource": "manual",
+    "createdAt": "2026-11-26T14:00:19.876941+00:00",
+    "coverArtSource": "manifest",
+    "coverArtUpdatedAt": "2026-12-07T15:47:57.529683+00:00",
+    "submittedByUserId": "2712e04e-461b-4d23-81ae-e40b429128a8",
+    "submittedByUsername": "starhermit",
+    "hosting": {
+      "hostingEnabled": true,
+      "hostedUrl": "https://c402cb4a-d12a-41fa-a1e5-a25e86b60776.starhermit.com/index.html",
+      "deployStatus": "live",
+      "pinnedCommitSha": null,
+      "deployedCommitSha": null,
+      "deployError": null,
+      "deployedAt": "2026-12-07T15:47:57.528854+00:00",
+      "externalLaunchUrl": null,
+      "engineVersion": "1.58.0",
+      "deployWarning": null
+    },
+    "description": "A little fingerpainting studio. Plop, smear, and mix six colors on your paper.",
+    "releaseNotesUpdatedAt": null,
+    "serverRuntime": null,
+    "bannerArtSource": null,
+    "bannerArtUpdatedAt": null,
+    "tags": [],
+    "links": [],
+    "isDisabled": false
+  },
+  "publishedAt": "2026-12-07T15:47:57.671Z",
+  "sourceCommit": "6bac725801ac4efe2b98d0eb77e5261dd0368a34",
+  "bytesReceived": 1046405,
+  "archiveSha256": "af3de43700edd25019eeec36fb0d615fe4b99c2f59e6aa9a7415eebe789af549",
+  "result": {
+    "clientPublished": true,
+    "serverImageLoaded": false,
+    "imageDigest": null,
+    "bytesReceived": 1046405,
+    "mode": "replace",
+    "filesRemoved": 0,
+    "engineVersion": "1.58.0",
+    "deployWarning": null
+  }
+}
