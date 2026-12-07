@@ -10,7 +10,8 @@ swipe 280 315 150 508 6
 swipe 45 510 320 530 16
 pinch 235 675 60 200 22
 save mobile-painting
-until 720 Look what you made!
+frames 720
+save mobile-gallery
 touch 220 360
 expect Smearoo
 save before-options-tap

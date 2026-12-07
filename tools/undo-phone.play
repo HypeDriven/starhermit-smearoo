@@ -1,0 +1,29 @@
+# viewport 390x844@3
+# touch-first
+
+ready
+expect Smearoo
+expect Undo
+save empty-paper
+swipe 133 235 307 264 10
+save first-stroke
+touch 48 510
+swipe 160 198 295 485 5
+save overlapping-stroke
+touch Undo
+frames 12
+save restored-first-stroke
+touch Undo
+frames 12
+save repeated-undo
+touch 280 575
+key KeyZ 1
+frames 12
+save keyboard-undo
+swipe 350 20 350 20 48
+until 30 Studio menu
+touch New paper
+touch New paper
+expect Smearoo
+touch Undo
+save cleared-paper

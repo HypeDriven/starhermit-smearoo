@@ -7,9 +7,9 @@
     "assets/grain.png": {"sha256": "ab9e95e49d4ce4c08becca712e861ff0db57e83f678fe751b2a9998b9728bd46", "size": 37725},
     "assets/icon.png": {"sha256": "83e3d7685dd13d2214808e27aee4c79994a879da24a36b83c9581b0747d6124e", "size": 2457},
     "assets/music.ogg": {"sha256": "2f0ef3bbdffe0ad31e216a9bfa17c42604f678022223ff45d62e70f306cd0074", "size": 36527},
-    "assets/paint.wasm": {"sha256": "6e09730358844ce503fc93cf9bb1b07d03bc5f1e4554dba650a2153ed971e4b7", "size": 38926},
+    "assets/paint.wasm": {"sha256": "d71e1c3f61d7890a862b12f9f4d6cb0b6fcd47ba2ea5e92ee923a43f3363c7a0", "size": 74976},
     "favicon.png": {"sha256": "68f435b7746eb891b42903338910a0c43374f2d69a639fb9571ed6d6fa27bfa1", "size": 3554},
-    "index.html": {"sha256": "d1c3c701c81791d7e1f3ea3e0814bd1878d3e3768c1464c2085d18df2792ff19", "size": 1773},
+    "index.html": {"sha256": "fefea2f6de12095d17cab728ce428358bea03e12d8fb85930a8830cf5ea65a4a", "size": 1773},
     "rust-toolchain.toml": {"sha256": "9cfefec8915ed0719a69c9376432510bd885beefd46712ee4e9cb8639c5bf084", "size": 69},
     "sfx/dip.wav": {"sha256": "97ea765a62ee3f440d999653dea43086c7c6c7c716d399753d128e27a8969f61", "size": 17324},
     "sfx/flick.wav": {"sha256": "3e165cd1286eed54fa30a1cb461c19cd4820c9e18fd6741c59d0851999da253d", "size": 20204},
@@ -19,10 +19,11 @@
     "sfx/paper.wav": {"sha256": "25c668a04868224e1c406e27bd9de82b17f0fb225268932590b6e846cc058f3a", "size": 29804},
     "sfx/plop.wav": {"sha256": "c81d1f69b6841bc4c97935b61c5580087ee14a4169f70fd89fcef2765b6604f5", "size": 21164},
     "sfx/smear.wav": {"sha256": "d8e0833989b4ea1e7a23c4a9ace97201fb213c9fb44d5ec0e259c203c2caeb8c", "size": 15404},
-    "src/main.js": {"sha256": "a878ba577a73a6029da14bb144bc8ce559f37c408d8edc840fbd47bc4c41921b", "size": 17791},
-    "src/words.js": {"sha256": "dcfe13330976ae3449f69ae504d48b0f4f8feebbcd48bb583ac53e1c04768f35", "size": 5587},
-    "starhermit.txt": {"sha256": "a5cc5105e1a5d7d347683bc2ecb78ca1e02a8a3d2e8da30a682d4e98977aaf16", "size": 372}
+    "src/main.js": {"sha256": "b40f907d9ffc561853c3fd6860ae78b91939140cde8bbc2340e49e4d4ddbb5f3", "size": 46117},
+    "src/pictures.js": {"sha256": "3dd0f746c6ac199d1e4445384697eb844051b49d01a1d656c3658e91cc353a12", "size": 1403},
+    "src/words.js": {"sha256": "c7d3e7dd855f1e24692cbed3e9408cc2a6af714115e8bae18803aadb89a70c62", "size": 7003},
+    "starhermit.txt": {"sha256": "c5b0887c6cb990676c6a66c5af24b71b434277fdc00fe1df2cd739dfce705dab", "size": 409}
   },
-  "excluded": ["Cargo.lock", "Cargo.toml", "README.md", "publication.json", "spec.md", "src/paint.rs", "tools/"],
+  "excluded": ["Cargo.lock", "Cargo.toml", "README.md", "out/", "package.json", "publication.json", "spec.md", "src/paint.rs", "tests/", "todo.md", "tools/"],
   "format": 1
 }

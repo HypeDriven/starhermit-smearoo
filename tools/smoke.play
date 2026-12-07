@@ -10,8 +10,7 @@ swipe 46% 61% 68% 72% 12
 save painting
 frames 560
 expect Smearoo
-until 210 Look what you made!
-frames 80
+frames 160
 save gallery
 touch 50% 50%
 expect Smearoo

@@ -1,0 +1,16 @@
+# viewport 1440x900@1
+
+ready
+expect Smearoo
+save desktop-empty
+touch 240 70
+click 395 855
+swipe 400 200 900 300 10
+click 535 855
+click 700 855
+swipe 400 500 900 500 10
+click 1000 855
+click 1050 855
+click 1150 855
+click 1200 855
+save desktop-tools

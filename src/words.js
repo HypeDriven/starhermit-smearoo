@@ -19,3 +19,21 @@ export const translations = {
   "ja-JP": ["えのぐを じゅんびしています…", "みて、すてきな えが できたよ！", "アトリエのメニュー", "おえかきを つづける", "あたらしい かみ", "エンジンのせってい", "おわる", "あたらしい かみで はじめる？", "このえを のこす", "えのぐを よみこめませんでした。Smearoo を さいきどうしてください。"],
   "ur-PK": ["رنگ تیار ہو رہے ہیں…", "دیکھو، تم نے کیا بنایا!", "مصور خانے کا مینو", "تصویر بناتے رہو", "نیا کاغذ", "انجن کی ترتیبات", "باہر نکلیں", "نئے کاغذ پر شروع کریں؟", "یہی رکھو", "رنگ لوڈ نہیں ہوئے۔ دوبارہ کوشش کے لیے Smearoo پھر سے چلاؤ۔"],
 };
+
+export const undoLabels = {
+  "en-US": "Undo", "en-GB": "Undo", "en-SG": "Undo", "en-HK": "Undo", "en-BQ": "Undo",
+  "es-419": "Deshacer", "es-ES": "Deshacer", "es-CO": "Deshacer", "es-CL": "Deshacer",
+  "es-AR": "Deshacer", "es-EC": "Deshacer", "de-DE": "Rückgängig", "de-BE": "Rückgängig",
+  "de-IT": "Rückgängig", "de-BR": "Rückgängig", "fr-FR": "Annuler", "fr-CA": "Annuler",
+  "fr-BE": "Annuler", "fr-IT": "Annuler", "pt-BR": "Desfazer", "it-IT": "Annulla",
+  "ja-JP": "もとに戻す", "zh-CN": "撤销", "zh-SG": "撤销", "zh-HK": "復原", "yue-HK": "復原",
+  "nl-BE": "Ongedaan maken", "nl-NL": "Ongedaan maken", "ms-SG": "Buat asal",
+  "id-ID": "Urungkan", "ta-SG": "செயல்தவிர்", "fi-FI": "Kumoa", "sv-FI": "Ångra",
+  "et-EE": "Võta tagasi", "vi-VN": "Hoàn tác", "ru-RU": "Отменить", "ru-FI": "Отменить",
+  "ru-EE": "Отменить", "su-ID": "Bolaykeun", "da-DE": "Fortryd", "lb-BE": "Zeréckmaachen",
+  "co-FR": "Annulà", "eu-FR": "Desegin", "eu-ES": "Desegin", "ca-FR": "Desfés",
+  "ca-IT": "Desfés", "ca-ES": "Desfés", "oc-FR": "Anullar", "oc-IT": "Anullar",
+  "sl-IT": "Razveljavi", "fur-IT": "Anule", "gl-ES": "Desfacer", "bew-ID": "Batalin",
+  "km-VN": "មិនធ្វើវិញ", "hi-IN": "वापस लो", ar: "تراجع", "bn-BD": "পূর্বাবস্থায় ফেরাও",
+  "ur-PK": "واپس کریں",
+};

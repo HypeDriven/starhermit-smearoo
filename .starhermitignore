@@ -5,4 +5,8 @@ src/*.rs
 Cargo.*
 README.md
 spec.md
+todo.md
 publication.json
+tests/
+package.json
+out/

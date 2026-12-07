@@ -1,0 +1,49 @@
+# viewport 390x844@1
+# touch-first
+
+ready
+expect Smearoo
+save tools-empty
+touch 134 769
+touch 42 243
+swipe 120 120 300 160 8
+touch 196 769
+touch 42 436
+swipe 120 220 300 260 8
+touch 256 769
+swipe 120 320 300 360 8
+touch 318 769
+touch 100 440
+touch 318 769
+touch 250 440
+save tips-and-stickers
+touch 134 818
+touch 196 818
+touch 134 769
+touch 42 337
+swipe 110 500 300 560 8
+save glitter-and-mirror
+touch 72 818
+touch 250 440
+touch 134 769
+swipe 100 620 300 650 8
+save lifted-color
+touch 256 818
+touch 256 818
+save outline-picture
+swipe 350 20 350 20 48
+until 30 Studio menu
+touch New paper
+touch New paper
+touch 318 818
+frames 12
+save book-one-sheet
+touch 100 230
+frames 12
+save book-reopened
+touch 318 818
+frames 12
+touch 354 142
+frames 6
+touch Undo
+save tools-end

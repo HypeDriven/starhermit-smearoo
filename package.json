@@ -1,0 +1,10 @@
+{
+  "name": "smearoo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node tests/native.mjs",
+    "test:e2e": "node tests/e2e.mjs",
+    "test:browser": "node tests/e2e.mjs"
+  }
+}

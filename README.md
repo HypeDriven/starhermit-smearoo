@@ -2,11 +2,11 @@
 
 Tap a paint bucket, then tap the sheet to plop paint. You can also drag straight from a bucket onto the paper. Each finger keeps its own paint as it moves, and strokes mix where they overlap. Fast swipes make splatters. Set the painting aside for ten seconds to watch the camera tour it.
 
-Hold the three dots or press **Esc** to open the studio menu. **F1** opens Starhermit options, including volume controls.
+The icon row under the sheet holds the finger, marker, stipple, rainbow spray, stickers, lift (picks up a mixed color), glitter, mirror, outline pictures and the book of finished sheets. Tap **Undo** or press **Z** to lift the last finished stroke. Hold the three dots or press **Esc** to open the studio menu. **F1** opens StarHermit options, including volume controls.
 
 ## Run and build
 
-Use Starhermit **1.48.0**, the engine bundled in the Starhermit Android app. From the project folder:
+Use StarHermit **1.58.0**. From the project folder:
 
 ```sh
 starhermit .
