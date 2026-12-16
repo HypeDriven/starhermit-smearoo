@@ -6,7 +6,7 @@ The icon row under the sheet holds the finger, marker, stipple, rainbow spray, s
 
 ## Run and build
 
-Use StarHermit **1.58.0**. From the project folder:
+Use StarHermit **1.62.0**. From the project folder:
 
 ```sh
 starhermit .
