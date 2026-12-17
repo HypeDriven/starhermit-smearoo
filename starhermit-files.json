@@ -9,7 +9,7 @@
     "assets/music.ogg": {"sha256": "2f0ef3bbdffe0ad31e216a9bfa17c42604f678022223ff45d62e70f306cd0074", "size": 36527},
     "assets/paint.wasm": {"sha256": "d71e1c3f61d7890a862b12f9f4d6cb0b6fcd47ba2ea5e92ee923a43f3363c7a0", "size": 74976},
     "favicon.png": {"sha256": "68f435b7746eb891b42903338910a0c43374f2d69a639fb9571ed6d6fa27bfa1", "size": 3554},
-    "index.html": {"sha256": "9033379e2edd4bf22d07bf582486ba506c62d0c010bf310af14f46c816fe9061", "size": 1773},
+    "index.html": {"sha256": "4e9511681cd2a587a0c0a6127eab31c6e6407dae3ebb54a05e2a86cc045a7429", "size": 1773},
     "rust-toolchain.toml": {"sha256": "9cfefec8915ed0719a69c9376432510bd885beefd46712ee4e9cb8639c5bf084", "size": 69},
     "sfx/dip.wav": {"sha256": "97ea765a62ee3f440d999653dea43086c7c6c7c716d399753d128e27a8969f61", "size": 17324},
     "sfx/flick.wav": {"sha256": "3e165cd1286eed54fa30a1cb461c19cd4820c9e18fd6741c59d0851999da253d", "size": 20204},
@@ -22,7 +22,7 @@
     "src/main.js": {"sha256": "b40f907d9ffc561853c3fd6860ae78b91939140cde8bbc2340e49e4d4ddbb5f3", "size": 46117},
     "src/pictures.js": {"sha256": "3dd0f746c6ac199d1e4445384697eb844051b49d01a1d656c3658e91cc353a12", "size": 1403},
     "src/words.js": {"sha256": "c7d3e7dd855f1e24692cbed3e9408cc2a6af714115e8bae18803aadb89a70c62", "size": 7003},
-    "starhermit.txt": {"sha256": "d2b2d3549c80bded2afbe36ef6697657f794acf9d03f3eb66744736840d08417", "size": 409}
+    "starhermit.txt": {"sha256": "d0204a9947c571b309a310898b2b06c9ced25fb974be322907b81df12786df30", "size": 409}
   },
   "excluded": ["Cargo.lock", "Cargo.toml", "README.md", "package.json", "publication.json", "spec.md", "src/paint.rs", "tests/", "todo.md", "tools/"],
   "format": 1

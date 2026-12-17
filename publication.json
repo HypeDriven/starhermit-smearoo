@@ -24,7 +24,7 @@
       "deployError": null,
       "deployedAt": "2026-12-16T17:54:26.156476+00:00",
       "externalLaunchUrl": null,
-      "engineVersion": "1.62.0",
+      "engineVersion": "1.71.0",
       "deployWarning": null
     },
     "description": "A little fingerpainting studio. Plop, smear, and mix six colors on your paper.",
@@ -50,7 +50,7 @@
     "bytesReceived": 1046405,
     "mode": "replace",
     "filesRemoved": 0,
-    "engineVersion": "1.62.0",
+    "engineVersion": "1.71.0",
     "deployWarning": null
   }
 }
