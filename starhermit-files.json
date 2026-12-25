@@ -7,7 +7,7 @@
     "assets/grain.png": {"sha256": "ab9e95e49d4ce4c08becca712e861ff0db57e83f678fe751b2a9998b9728bd46", "size": 37725},
     "assets/icon.png": {"sha256": "83e3d7685dd13d2214808e27aee4c79994a879da24a36b83c9581b0747d6124e", "size": 2457},
     "assets/music.ogg": {"sha256": "2f0ef3bbdffe0ad31e216a9bfa17c42604f678022223ff45d62e70f306cd0074", "size": 36527},
-    "assets/paint.wasm": {"sha256": "d71e1c3f61d7890a862b12f9f4d6cb0b6fcd47ba2ea5e92ee923a43f3363c7a0", "size": 74976},
+    "assets/paint.wasm": {"sha256": "377f530cb7dea2aa719c32acd63a98d8d9bf663b78a09b2e0ffd633eee19cea3", "size": 76015},
     "favicon.png": {"sha256": "68f435b7746eb891b42903338910a0c43374f2d69a639fb9571ed6d6fa27bfa1", "size": 3554},
     "index.html": {"sha256": "5d01eab96f173bc11eeb524a2f2315543536b97d2a42632c03edd4a82538df62", "size": 1773},
     "rust-toolchain.toml": {"sha256": "9cfefec8915ed0719a69c9376432510bd885beefd46712ee4e9cb8639c5bf084", "size": 69},
@@ -19,7 +19,7 @@
     "sfx/paper.wav": {"sha256": "25c668a04868224e1c406e27bd9de82b17f0fb225268932590b6e846cc058f3a", "size": 29804},
     "sfx/plop.wav": {"sha256": "c81d1f69b6841bc4c97935b61c5580087ee14a4169f70fd89fcef2765b6604f5", "size": 21164},
     "sfx/smear.wav": {"sha256": "d8e0833989b4ea1e7a23c4a9ace97201fb213c9fb44d5ec0e259c203c2caeb8c", "size": 15404},
-    "src/main.js": {"sha256": "b40f907d9ffc561853c3fd6860ae78b91939140cde8bbc2340e49e4d4ddbb5f3", "size": 46117},
+    "src/main.js": {"sha256": "118a7ffcb11be6d20480fde852e123726f56c72983e53fb6dbfb73b715ed846d", "size": 48142},
     "src/pictures.js": {"sha256": "3dd0f746c6ac199d1e4445384697eb844051b49d01a1d656c3658e91cc353a12", "size": 1403},
     "src/words.js": {"sha256": "c7d3e7dd855f1e24692cbed3e9408cc2a6af714115e8bae18803aadb89a70c62", "size": 7003},
     "starhermit.txt": {"sha256": "98246e1d56efee25ccc790283c961a113d79706bafada1ad1ef8c1025880b3dc", "size": 409}
