@@ -41,6 +41,11 @@ const MAX_UNDO: usize = 12;
 const MAX_SPARKLES: usize = 420;
 const THUMB_W: usize = 256;
 const THUMB_H: usize = 192;
+/// Paint shaders, cheapest last. Full is the studio lamp. Simple is relief
+/// without a specular pow. Flat is the pigment alone.
+const SHADE_FULL: u32 = 0;
+const SHADE_SIMPLE: u32 = 1;
+const SHADE_FLAT: u32 = 2;
 
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
 struct Cell {
@@ -118,6 +123,19 @@ impl Cell {
             color[0] as u8,
             color[1] as u8,
             color[2] as u8,
+            (self.depth * 255.) as u8,
+        ]
+    }
+
+    /// Flat pigment. No lamp, no specular, no neighbor samples. The shader
+    /// very weak devices use (a kids tablet at quantum, or a device whose
+    /// frames stay over the budget).
+    fn flat(self) -> [u8; 4] {
+        let rgb = self.base_rgb();
+        [
+            rgb[0] as u8,
+            rgb[1] as u8,
+            rgb[2] as u8,
             (self.depth * 255.) as u8,
         ]
     }
@@ -244,6 +262,8 @@ struct Paper {
     book: Vec<Sheet>,
     thumb: Vec<u8>,
     sparkles: Vec<f32>,
+    /// Which paint shader `shade_tile` runs. See `SHADE_FULL`.
+    shade: u32,
 }
 
 struct Sheet {
@@ -268,7 +288,21 @@ impl Paper {
             book: Vec::new(),
             thumb: vec![0; THUMB_W * THUMB_H * 4],
             sparkles: Vec::new(),
+            shade: SHADE_FULL,
         }
+    }
+
+    /// Switches the paint shader. A change re-shades paint already on the sheet.
+    fn set_shade(&mut self, mode: u32) -> bool {
+        let mode = mode.min(SHADE_FLAT);
+        if mode == self.shade {
+            return false;
+        }
+        self.shade = mode;
+        if self.focal.is_some() {
+            self.dirty.fill(true);
+        }
+        true
     }
 
     fn push_undo_history(history: &mut Vec<UndoSnapshot>, cells: &[Cell], focal: Option<(f32, f32)>) {
@@ -423,6 +457,9 @@ impl Paper {
         let radius_squared = radius * radius;
         let inv_r = radius.recip();
         let fade = (radius * 0.22 + 0.8).recip();
+        // The flat shader never reads height or gloss, so a weak device skips
+        // the ridge and specular shaping while the finger is down.
+        let shade = self.shade;
         // Perpendicular to drag direction for natural finger-track ridges along the stroke.
         let (perp_x, perp_y) = (-dir.1, dir.0);
         for row in top..bottom {
@@ -444,21 +481,27 @@ impl Paper {
                     *channel += previous * pickup;
                 }
                 cell.blend(*load, amount * edge);
-                let target_h = if impasto {
+                if shade == SHADE_FLAT {
+                    continue;
+                }
+                let target_h = if shade == SHADE_FULL && impasto {
                     // Thick glossy wet fingerpaint: pushed-out side rims only along |across| (zero circular ribbing!).
                     let across = (dx * perp_x + dy * perp_y) * inv_r;
                     let side = across.abs();
                     let rim = (1. - ((side - 0.62) / 0.36).powi(2)).max(0.);
                     let groove = (across * 4.2).sin() * 0.08 * (1. - side * side).max(0.);
                     (0.76 + rim * 0.42 + groove) * edge
-                } else if gloss > 0.5 {
+                } else if shade == SHADE_FULL && gloss > 0.5 {
                     // Plump glossy paint bead / droplet dome.
                     (1. - t * t).max(0.).sqrt() * 1.15 * edge
+                } else if shade == SHADE_SIMPLE && gloss > 0.5 {
+                    // A cone, so the simple shader still has a little relief.
+                    (1. - t) * edge
                 } else {
                     // Smooth velvety matte fat marker.
                     0.22 * edge
                 };
-                if impasto {
+                if impasto && shade == SHADE_FULL {
                     // Continuous ribbon height envelope: max() along stroke prevents any circular washboard ribbing.
                     cell.height = cell.height.max(target_h).min(2.2);
                     if edge >= 0.99 {
@@ -1100,6 +1143,7 @@ impl Paper {
         }
         let origin_x = tile % COLS * TILE;
         let origin_y = tile / COLS * TILE;
+        let shade = self.shade;
         for row in 0..TILE {
             let y = row + origin_y;
             for col in 0..TILE {
@@ -1107,7 +1151,21 @@ impl Paper {
                 let index = y * WIDTH + x;
                 let cell = self.cells[index];
                 let offset = (row * TILE + col) * 4;
-                let pixel = if cell.depth > 0. {
+                let pixel = if cell.depth <= 0. {
+                    [0; 4]
+                } else if shade == SHADE_FLAT {
+                    cell.flat()
+                } else if shade == SHADE_SIMPLE {
+                    let xl = x.saturating_sub(1);
+                    let xr = (x + 1).min(WIDTH - 1);
+                    let yu = y.saturating_sub(1);
+                    let yd = (y + 1).min(HEIGHT - 1);
+                    let relief = (self.cells[y * WIDTH + xl].height - self.cells[y * WIDTH + xr].height
+                        + self.cells[yu * WIDTH + x].height
+                        - self.cells[yd * WIDTH + x].height)
+                        * 1.2;
+                    cell.rgba(relief, 0.)
+                } else {
                     let xl = x.saturating_sub(1);
                     let xr = (x + 1).min(WIDTH - 1);
                     let yu = y.saturating_sub(1);
@@ -1122,8 +1180,6 @@ impl Paper {
                     let ny = (c_u.height - c_d.height) * 2.4 * interior;
                     let noise = (((x * 1337) ^ (y * 6971)) % 31) as f32 / 15. - 1.;
                     cell.shade(nx, ny, noise)
-                } else {
-                    [0; 4]
                 };
                 self.pixels[offset..offset + 4].copy_from_slice(&pixel);
             }
@@ -1214,6 +1270,14 @@ pub extern "C" fn focus_x() -> f32 {
 #[no_mangle]
 pub extern "C" fn focus_y() -> f32 {
     PAPER.with_borrow(|paper| paper.focal.map_or(0.5, |p| p.1 / HEIGHT as f32))
+}
+#[no_mangle]
+pub extern "C" fn set_shade(mode: u32) -> bool {
+    PAPER.with_borrow_mut(|paper| paper.set_shade(mode))
+}
+#[no_mangle]
+pub extern "C" fn shade_mode() -> u32 {
+    PAPER.with_borrow(|paper| paper.shade)
 }
 #[no_mangle]
 pub extern "C" fn shade_next(start: usize) -> i32 {
@@ -1529,5 +1593,48 @@ mod tests {
         }
         assert_eq!(paper.book.len(), BOOK_SHEETS);
         assert!(!paper.book_open(BOOK_SHEETS));
+    }
+
+    #[test]
+    fn weak_shaders_keep_the_pigment_and_skip_the_lamp() {
+        let glossy = Cell {
+            pigment: PALETTE[0],
+            depth: 1.,
+            height: 1.2,
+            gloss: 1.,
+            glint: 0.4,
+            ..Cell::default()
+        };
+        let flat = glossy.flat();
+        let lit = glossy.shade(0.8, -0.4, 0.5);
+        assert_eq!(flat[3], 255);
+        assert!(flat[0] > 200, "red pigment stays red");
+        assert_ne!(flat, lit, "the flat shader is not the studio lamp");
+        assert_ne!(glossy.shade(0.9, 0.2, 0.), glossy.shade(-0.8, -0.5, 1.));
+        // Neighbor height never reaches the flat shader.
+        let mut dim = glossy;
+        dim.height = 0.;
+        assert_eq!(glossy.flat(), dim.flat());
+
+        let mut paper = Paper::new();
+        assert!(!paper.set_shade(SHADE_FULL));
+        paper.begin(0, 100., 100., 0, false, 1., 0);
+        assert!(paper.focal.is_some());
+        assert!(paper.set_shade(SHADE_FLAT));
+        assert!(paper.dirty.iter().any(|dirty| *dirty));
+        let tile = (100 / TILE) * COLS + 100 / TILE;
+        assert!(paper.shade_tile(tile));
+        let cell = paper.cells[100 * WIDTH + 100];
+        assert!(cell.depth > 0.5);
+        let offset = ((100 % TILE) * TILE + 100 % TILE) * 4;
+        assert_eq!(&paper.pixels[offset..offset + 4], &cell.flat());
+        // A second call with the same mode does not repaint the sheet.
+        paper.dirty.fill(false);
+        assert!(!paper.set_shade(SHADE_FLAT));
+        assert!(paper.dirty.iter().all(|dirty| !*dirty));
+        // The simple shader still runs, and it is not the flat color.
+        assert!(paper.set_shade(SHADE_SIMPLE));
+        assert!(paper.shade_tile(tile));
+        assert_eq!(paper.pixels[offset + 3], cell.flat()[3]);
     }
 }

@@ -1,4 +1,4 @@
-import { files, frame, onStart, onRender, onFocus, onFixedUpdate, openMenu, quit, setFixedRate, setReady, strings } from "starhermit:engine";
+import { files, frame, onStart, onRender, onFocus, onFixedUpdate, openMenu, quit, setFixedRate, setReady, stats, strings } from "starhermit:engine";
 import { loadClip, play } from "starhermit:audio";
 import { OffscreenCanvas, ImageData, Path2D, createImageBitmap } from "starhermit:canvas";
 import { onAction, onPointerButton, onPointerMove, onTouch, setCursor } from "starhermit:input";
@@ -51,6 +51,10 @@ let pointerX = -1, pointerY = -1;
 let lastStampX = -999, lastStampY = -999;
 let cursorMode = "default";
 let showingGallery = false;
+// Paint shader: 0 studio lamp, 1 relief, 2 flat pigment. Weak devices take 2.
+let shadeMode = 0;
+let shadeHold = 0;
+let appliedShade = 0;
 let touchX = -1, touchY = -1;
 const audioPaths = {
   dip: "sfx/dip.wav", plop: "sfx/plop.wav", smear: "sfx/smear.wav",
@@ -63,6 +67,34 @@ function audio(event, gain, pitch = 1, pan = 0) {
 }
 function startMusic() {
   if (!music && sound.music) music = play(sound.music, { gain: 0.26, loop: true, bus: "music" });
+}
+
+function chooseShade() {
+  const level = frame().levelIndex ?? 9;
+  const sample = stats();
+  const frames = sample.frameWindow || 0;
+  const measured = frames >= 48;
+  const over33 = measured ? (sample.framesOver33Ms || 0) / frames : 0;
+  const over50 = measured ? (sample.framesOver50Ms || 0) / frames : 0;
+  let want = 0;
+  if (level <= 0) want = 2;
+  else if (level <= 1) want = 1;
+  if (over50 > 0.15) want = 2;
+  else if (over33 > 0.3) want = Math.max(want, 1);
+  if (want > shadeMode) {
+    shadeMode = want;
+    shadeHold = 180;
+  } else if (want < shadeMode) {
+    if (shadeHold > 0) shadeHold -= 1;
+    else shadeMode = want;
+  }
+  if (appliedShade !== shadeMode) {
+    appliedShade = shadeMode;
+    wasm.set_shade(shadeMode);
+    paintChanged = true;
+    // A slow frame should not catch up five paint steps.
+    setFixedRate(60, { maxSteps: shadeMode === 0 ? 5 : 1 });
+  }
 }
 
 onStart(() => {
@@ -810,6 +842,8 @@ function studio() {
 }
 
 function drawPaperGrain(x, y, w, h) {
+  // The flat shader already skips per-pixel grain. Skip the sheet overlay too.
+  if (shadeMode >= 2 || !grain) return;
   const gw = grain.width || width;
   const gh = grain.height || height;
   const targetRatio = w / h;
@@ -834,7 +868,12 @@ function drawSparkles(area, source, zoom) {
   const sw = source ? source.width / width : 1;
   const sh = source ? source.height / height : 1;
   const tints = ["#ffffff", "#ffe066", "#ffadd6", "#bfeaff", "#fff5b8"];
-  for (let i = 0; i < sparkles.length; i += 3) {
+  const count = sparkles.length / 3;
+  // Stars are a polygon each. Weak devices draw a few dots instead.
+  const cap = shadeMode >= 2 ? 32 : shadeMode === 1 ? 80 : count;
+  const stride = Math.max(1, Math.ceil(count / cap));
+  for (let n = 0; n < count; n += stride) {
+    const i = n * 3;
     const nx = sparkles[i], ny = sparkles[i + 1], phase = sparkles[i + 2];
     const ux = (nx - sx0) / sw;
     const uy = (ny - sy0) / sh;
@@ -844,16 +883,26 @@ function drawSparkles(area, source, zoom) {
     const pulse = 0.5 + 0.5 * Math.sin(time * (2.6 + (phase % 0.6) * 2.5) + phase * 31.4);
     const r = (2.8 + 4.2 * pulse) * u * Math.min(1.35, zoom);
     const tint = tints[Math.floor(phase * 20) % tints.length];
-    star(x, y, r, tint, 4, 0.25);
-    if (pulse > 0.35) draw.circle(x, y, r * 0.28, "#ffffff");
+    if (shadeMode >= 2) {
+      draw.circle(x, y, r * 0.42, tint);
+    } else if (shadeMode === 1) {
+      draw.circle(x, y, r * 0.55, tint);
+    } else {
+      star(x, y, r, tint, 4, 0.25);
+      if (pulse > 0.35) draw.circle(x, y, r * 0.28, "#ffffff");
+    }
   }
 }
 
 function drawMirrorGuide(area, u) {
   const cx = area.x + area.width / 2;
+  const color = [0.53, 0.32, 0.83, 0.32];
+  if (shadeMode >= 1) {
+    draw.line(cx, area.y + 8 * u, cx, area.y + area.height - 8 * u, color, 1.5 * u);
+    return;
+  }
   const step = 14 * u;
   const dash = 6 * u;
-  const color = [0.53, 0.32, 0.83, 0.32];
   for (let y = area.y + 10 * u; y < area.y + area.height - 10 * u; y += step) {
     draw.line(cx, y, cx, Math.min(y + dash, area.y + area.height - 10 * u), color, 1.5 * u);
   }
@@ -948,14 +997,21 @@ function syncSparkles() {
 
 function flushPaint() {
   if (!paintChanged) return;
-  paintChanged = false;
   const memory = wasm.memory.buffer;
   if (pixels?.buffer !== memory) pixels = new Uint8Array(memory, wasm.pixels(), tile * tile * 4);
-  for (let index = wasm.shade_next(0); index >= 0; index = wasm.shade_next(index + 1)) {
+  // The studio shader finishes a stroke in one frame. The cheaper shaders
+  // shade a few tiles a frame, so dropping quality does not stall the tablet.
+  const budget = shadeMode === 0 ? columns * rows : shadeMode === 1 ? 24 : 16;
+  let shaded = 0;
+  let index = wasm.shade_next(0);
+  while (index >= 0 && shaded < budget) {
     pixelTile.data.set(pixels);
     context.putImageData(pixelTile, index % columns * tile, Math.floor(index / columns) * tile);
+    shaded += 1;
+    index = wasm.shade_next(index + 1);
   }
-  syncSparkles();
+  if (index < 0) paintChanged = false;
+  if (shaded) syncSparkles();
 }
 
 function colorWithAlpha(c, alpha) {
@@ -1077,6 +1133,7 @@ onRender((alpha) => {
     setCursor(nextCursor === "paint" ? cursor : nextCursor);
     cursorMode = nextCursor;
   }
+  chooseShade();
   flushPaint();
   if (amount < 1) {
     draw.retain("studio", `${key}:${selected}:${lastPaint}:${tip}${stickerKind}${glitter}${mirror}${armLift}${picture}:${liftColor}:${wasm.book_count()}`, studio);

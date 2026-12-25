@@ -10,4 +10,4 @@ The engine handles input, rendering, audio, localization, and menus. Rust/WebAss
 
 On engine 1.53.0 and later, browser play through WebGL 2 compiles a frame's shader programs together and holds that frame until they are linked, blends skinned meshes in one pass, reuses the window pass's depth, and uses a hardware WebGL 2 context when WebGPU's adapter is software.
 
-On engine 1.72.0 (host API minor 71), the studio uses the engine's Auto and Custom graphics modes and device frame pacing. The engine menus retain the device's graphics profile.
+On engine 1.72.0 (host API minor 71), the studio uses the engine's Auto and Custom graphics modes and device frame pacing. The engine menus retain the device's graphics profile. Paint has three shaders: the studio lamp, a relief shader without specular, and a flat pigment shader. Quantum uses the flat shader, atomic the relief shader, and a device whose frames stay over the budget steps down to them and draws glitter as a few dots.
